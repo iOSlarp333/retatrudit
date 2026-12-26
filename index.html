@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<title>Recolor Remix · репозиторий</title>
+<title>retatruditt · репозиторий твиков</title>
 <link rel="icon" href="CydiaIcon.png">
 <style>
 :root{
@@ -43,7 +43,7 @@ h1{font:700 clamp(40px,9vw,76px)/1.04 -apple-system,"SF Pro Display","Inter",sys
 .btn:active{transform:scale(.97);opacity:.85}
 .url{display:inline-block;margin-top:22px;font:14px/1.3 ui-monospace,"SF Mono",Menlo,monospace;color:var(--mut);
   background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:12px;word-break:break-all}
-section{padding:44px 20px}
+section.wrap{padding:44px 20px}
 h2{font:700 clamp(28px,6vw,44px)/1.1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-align:center}
 .sub{text-align:center;color:var(--mut);margin:0 0 34px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
@@ -67,12 +67,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;text-align:center;co
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Recolor Remix</b><a href="#add">Добавить</a></div></nav>
+<nav><div class="wrap"><b>retatruditt</b><a href="#add">Добавить</a></div></nav>
 
 <header class="wrap hero">
   <img class="icon" src="CydiaIcon.png" alt="">
-  <h1>Recolor Remix.<br><span class="grad">Один цвет.</span></h1>
-  <p class="lead">Перекрас иконок и виджетов как в iOS 18. Для iOS 15.</p>
+  <h1>Репозиторий<br><span class="grad">retatruditt.</span></h1>
+  <p class="lead">Твики для iOS 15. Rootless. Устанавливаются в Sileo в одно касание.</p>
   <div class="btns">
     <a class="btn" id="sileo" href="#">Добавить в Sileo</a>
     <button class="btn sec" id="copy">Скопировать адрес</button>
@@ -80,20 +80,20 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;text-align:center;co
   <div class="url" id="url">…</div>
 </header>
 
+<section class="wrap" id="pkgs">
+  <h2>Твики</h2>
+  <p class="sub">Всё, что сейчас есть в репозитории.</p>
+  <div id="list"><p class="empty">Загрузка…</p></div>
+</section>
+
 <section class="wrap">
-  <h2>Всё, что нужно. Ничего лишнего.</h2>
-  <p class="sub">Серый, потом ваш цвет. Так же, как в iOS 18.</p>
+  <h2>Recolor Remix</h2>
+  <p class="sub">Перекрас иконок и виджетов как в iOS 18. Серый, потом ваш цвет.</p>
   <div class="grid">
     <div class="card"><div class="ico">🎨</div><h3>Любой цвет</h3><p>Оттенок и насыщенность на цветных ползунках. Результат виден сразу, без респринга.</p></div>
     <div class="card"><div class="ico">🧩</div><h3>Поверх Snowboard</h3><p>Работает с любыми темами и перекрашивает даже те иконки, которых нет в паке.</p></div>
     <div class="card"><div class="ico">🧪</div><h3>Режим разработчика</h3><p>Тонкая настройка яркости и контраста заливки значков.</p></div>
   </div>
-</section>
-
-<section class="wrap" id="pkgs">
-  <h2>В репозитории</h2>
-  <p class="sub">Актуальные версии.</p>
-  <div id="list"><p class="empty">Загрузка…</p></div>
 </section>
 
 <section class="wrap" id="add">
