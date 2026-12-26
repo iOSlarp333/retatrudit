@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050d1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>retatruditt · репозиторий твиков</title>
+<link rel="icon" href="CydiaIcon.png">
+<style>
+:root{
+  --bg:#ffffff; --fg:#0b1b33; --mut:#5b6b82; --card:#f3f7ff; --line:rgba(10,132,255,.14);
+  --blue:#0a84ff; --blue2:#5ac8fa; --btn:#0a84ff; --btn-fg:#ffffff; --glow:rgba(10,132,255,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#050d1b; --fg:#f2f7ff; --mut:#8ea3c2; --card:#0e1c33; --line:rgba(90,160,255,.16);
+        --blue:#4da3ff; --blue2:#8fd0ff; --btn:#ffffff; --btn-fg:#06142b; --glow:rgba(10,132,255,.30);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;font-size:14px}
+nav b{font-weight:600;letter-spacing:-.01em}
+nav a{color:var(--blue);text-decoration:none;font-weight:500}
+.hero{text-align:center;padding:72px 20px 56px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:-40px;width:min(620px,100vw);height:620px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,var(--glow),transparent);z-index:-1}
+.icon{width:116px;height:116px;border-radius:27%;box-shadow:0 18px 50px rgba(10,132,255,.35);margin-bottom:28px;background:#000}
+h1{font:700 clamp(40px,9vw,76px)/1.04 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+.grad{background:linear-gradient(90deg,var(--blue),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(19px,3.6vw,26px);line-height:1.3;color:var(--mut);max-width:620px;margin:0 auto 34px;font-weight:400;letter-spacing:-.01em}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;font:600 17px/1 inherit;font-family:inherit;
+  padding:15px 26px;border-radius:999px;background:var(--btn);color:var(--btn-fg);transition:transform .15s,opacity .15s}
+.btn.sec{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn:active{transform:scale(.97);opacity:.85}
+.url{display:inline-block;margin-top:22px;font:14px/1.3 ui-monospace,"SF Mono",Menlo,monospace;color:var(--mut);
+  background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:12px;word-break:break-all}
+section.wrap{padding:44px 20px}
+h2{font:700 clamp(28px,6vw,44px)/1.1 -apple-system,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 34px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.card .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:grid;place-items:center;margin-bottom:14px}
+.card .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.steps{counter-reset:s;display:grid;gap:14px;max-width:640px;margin:0 auto}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:700;display:grid;place-items:center}
+.step b{display:block;font-size:18px;letter-spacing:-.01em}
+.step span{color:var(--mut);font-size:16px}
+.pkg{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;max-width:640px;margin:0 auto 12px}
+.pkg img{width:64px;height:64px;border-radius:15px;background:#000}
+.pkg .t{flex:1;min-width:0}.pkg .t b{display:block;font-size:19px;letter-spacing:-.01em}
+.pkg .t span{color:var(--mut);font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkg .v{color:var(--blue);font-size:14px;font-weight:600;white-space:nowrap}
+.empty{text-align:center;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:30px 0 48px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>retatruditt</b><a href="#add">Добавить</a></div></nav>
+
+<header class="wrap hero">
+  <img class="icon" src="CydiaIcon.png" alt="">
+  <h1>Репозиторий<br><span class="grad">retatruditt.</span></h1>
+  <p class="lead">Твики для iOS 15. Rootless. Устанавливаются в Sileo в одно касание.</p>
+  <div class="btns">
+    <a class="btn" id="sileo" href="#">Добавить в Sileo</a>
+    <button class="btn sec" id="copy">Скопировать адрес</button>
+  </div>
+  <div class="url" id="url">…</div>
+</header>
+
+<section class="wrap" id="pkgs">
+  <h2>Твики</h2>
+  <p class="sub">Всё, что сейчас есть в репозитории.</p>
+  <div id="list"><p class="empty">Загрузка…</p></div>
+</section>
+
+<section class="wrap">
+  <h2>Просто и надёжно.</h2>
+  <p class="sub">Всё, что нужно от репозитория.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Для rootless</h3><p>Пакеты собраны под rootless-джейлбрейк на iOS 15.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3>Обновления в Sileo</h3><p>Новая версия появляется в списке обновлений сама.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Быстро</h3><p>Репозиторий загружается мгновенно и работает без лишних шагов.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="add">
+  <h2>Как добавить</h2>
+  <p class="sub">Три шага, меньше минуты.</p>
+  <div class="steps">
+    <div class="step"><div><b>Нажмите «Добавить в Sileo»</b><span>Или откройте Sileo, вкладка «Источники», кнопка «+», и вставьте адрес.</span></div></div>
+    <div class="step"><div><b>Выберите твик</b><span>Откройте источник и найдите нужный пакет в списке.</span></div></div>
+    <div class="step"><div><b>Установите и сделайте Respring</b><span>Настройки твика появятся в приложении «Настройки».</span></div></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Сделано @retatruditt · для rootless-джейлбрейка iOS 15</div></footer>
+
+<script>
+(function(){
+  var base = location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+  if (base.slice(-1) !== '/') base += '/';
+  document.getElementById('url').textContent = base;
+  document.getElementById('sileo').href = 'sileo://source/' + base;
+  document.getElementById('copy').addEventListener('click', function(){
+    var b = this, done = function(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать адрес'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(base).then(done, done); else done();
+  });
+  fetch('Packages').then(function(r){ return r.text(); }).then(function(txt){
+    var items = txt.split(/\n\s*\n/).map(function(s){
+      var g = function(k){ var m = s.match(new RegExp('^'+k+':\\s*(.*)$','m')); return m ? m[1].trim() : ''; };
+      return {name:g('Name'), v:g('Version'), d:g('Description'), id:g('Package')};
+    }).filter(function(p){ return p.id; });
+    var box = document.getElementById('list');
+    if (!items.length) { box.innerHTML = '<p class="empty">Скоро здесь появятся твики.</p>'; return; }
+    box.innerHTML = '';
+    var esc = function(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+    items.forEach(function(p){
+      var a = document.createElement('div'); a.className = 'pkg';
+      a.innerHTML = '<img src="CydiaIcon.png" alt=""><div class="t"><b>'+esc(p.name||p.id)+'</b><span>'+esc(p.d)+'</span></div><div class="v">'+esc(p.v)+'</div>';
+      box.appendChild(a);
+    });
+  }).catch(function(){ document.getElementById('list').innerHTML = '<p class="empty">Список появится после первой загрузки пакета.</p>'; });
+})();
+</script>
+</body>
+</html>
