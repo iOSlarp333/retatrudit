@@ -1,0 +1,58 @@
+name: Update repo
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack repo.zip if it was uploaded
+        run: |
+          if [ -f repo.zip ]; then
+            rm -rf /tmp/rz && mkdir -p /tmp/rz
+            unzip -q -o repo.zip -d /tmp/rz
+            rm -rf /tmp/rz/__MACOSX
+            SRC=/tmp/rz
+            if [ "$(ls -A /tmp/rz | wc -l)" = "1" ] && [ -d "/tmp/rz/$(ls -A /tmp/rz)" ]; then
+              SRC="/tmp/rz/$(ls -A /tmp/rz)"
+            fi
+            cp -a "$SRC"/. .
+            rm -f repo.zip
+          fi
+
+      - name: Move uploaded .deb files to debs/
+        run: |
+          mkdir -p debs
+          for f in *.deb; do
+            if [ -e "$f" ]; then mv "$f" debs/; fi
+          done
+
+      - name: Build Packages index
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dpkg-dev
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          NAME="${GITHUB_REPOSITORY#*/}"
+          if [ "$NAME" = "$OWNER.github.io" ]; then
+            export BASE="https://$OWNER.github.io"
+          else
+            export BASE="https://$OWNER.github.io/$NAME"
+          fi
+          echo "Repo address: $BASE"
+          python3 scripts/index.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Update repo"
+            git push
+          fi
