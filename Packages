@@ -1,0 +1,21 @@
+Package: com.retatruditt.recolorremix
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: retatruditt
+Installed-Size: 424
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Conflicts: com.evgeniy.iconsaturation, com.mavzolleyyy.recolorremix
+Replaces: com.evgeniy.iconsaturation, com.mavzolleyyy.recolorremix
+Filename: debs/com.retatruditt.recolorremix_1.0.0_iphoneos-arm64.deb
+Size: 84840
+MD5sum: acd8187b89455df663edd83dc8cc6a70
+SHA1: f4974c0ea7d45ee3fc0059075c8fb2b0901211a7
+SHA256: f370e8bd2706afdd1ed3d5341737e469074b2f031f0a40363724edd824e97540
+Section: Tweaks
+Description: Recolor home screen icons and widgets like iOS 18: grey first, then filled with a chosen colour (works on top of Snowboard themes)
+Author: retatruditt
+Name: Recolor Remix
+Depiction: https://ioslarp333.github.io/retatrudit/depictions/web/com.retatruditt.recolorremix.html
+SileoDepiction: https://ioslarp333.github.io/retatrudit/depictions/native/com.retatruditt.recolorremix.json
+Icon: https://ioslarp333.github.io/retatrudit/CydiaIcon.png
+
