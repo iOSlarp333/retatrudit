@@ -1,0 +1,17 @@
+{
+  "minVersion": "0.4",
+  "class": "DepictionStackView",
+  "tintColor": "#8F61FA",
+  "views": [
+    {"class": "DepictionHeaderView", "title": "Перекрас как в iOS 18", "useMargins": true},
+    {"class": "DepictionMarkdownView", "useSpacing": true, "markdown": "**Recolor Remix** перекрашивает все иконки и виджеты на главном экране в один цвет: сначала они становятся серыми, потом заливаются выбранным цветом.\n\nРаботает поверх любых тем Snowboard, в том числе с иконками, которых нет в паке. Настройки применяются сразу, без респринга."},
+    {"class": "DepictionSeparatorView"},
+    {"class": "DepictionSubheaderView", "title": "Возможности", "useBoldText": true, "useBottomMargin": false},
+    {"class": "DepictionMarkdownView", "useSpacing": true, "markdown": "• Режим «С оттенком» как в iOS 18\n• Оттенок и насыщенность с цветными ползунками\n• Перекрас виджетов по желанию\n• Режим разработчика: яркость и контраст заливки\n• Кнопки Respring и сброса настроек"},
+    {"class": "DepictionSeparatorView"},
+    {"class": "DepictionTableTextView", "title": "Автор", "text": "retatruditt"},
+    {"class": "DepictionTableTextView", "title": "Совместимость", "text": "iOS 15.0 и новее, rootless"},
+    {"class": "DepictionTableTextView", "title": "Рекомендуется", "text": "Snowboard и пак Solsite"},
+    {"class": "DepictionSpacerView", "spacing": 24}
+  ]
+}
